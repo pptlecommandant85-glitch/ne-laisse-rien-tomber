@@ -1,0 +1,1 @@
+const C='nlrt-v2';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest']))));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(x=>{let c=x.clone();caches.open(C).then(k=>k.put(e.request,c));return x}).catch(()=>caches.match('./index.html')))));
